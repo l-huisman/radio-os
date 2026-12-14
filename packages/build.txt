@@ -15,3 +15,4 @@ librtlsdr-dev
 libportaudio2
 portaudio19-dev
 libsoxr-dev
+libusb-1.0-0-dev

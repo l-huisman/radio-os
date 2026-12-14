@@ -58,7 +58,8 @@ configure_display() {
 }
 
 configure_sdr_access() {
-    step "Giving $RADIO_USER access to the RTL-SDR dongle"
+    step "Installing the RTL-SDR Blog V4L driver and giving $RADIO_USER access to the dongle"
+    "$radio_os_dir/setup/rtlsdr-driver.sh"
     usermod -aG plugdev "$RADIO_USER"
 }
 
