@@ -91,6 +91,7 @@ To move the pin for a fresh install, change `tuner.commit`.
 |---|---|
 | `0001-open-window-maximized` | Opens the tuner window maximized |
 | `0002-save-settings-on-sigterm` | Saves the tuner settings when it is stopped by logout, reboot or `systemctl`, instead of only on a window close |
+| `0003-tune-hf-through-the-upconverter` | Turns direct sampling off, so the V4L receives 828 kHz through its built-in HF upconverter. Direct sampling gives silence on a V4 or V4L |
 
 `0002` fixes upstream behaviour and is worth sending upstream as a PR.
 

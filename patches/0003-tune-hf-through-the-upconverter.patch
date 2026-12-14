@@ -1,0 +1,19 @@
+diff --git a/cpp-am-stereo-receiver/src/sdr/SDRDeviceManager.cpp b/cpp-am-stereo-receiver/src/sdr/SDRDeviceManager.cpp
+index 11207dd..e2902a4 100644
+--- a/cpp-am-stereo-receiver/src/sdr/SDRDeviceManager.cpp
++++ b/cpp-am-stereo-receiver/src/sdr/SDRDeviceManager.cpp
+@@ -132,10 +132,11 @@ bool SDRDeviceManager::open(const std::string& args, bool directSamp)
+ void SDRDeviceManager::applyDeviceDefaults(SoapySDR::Device* dev, const SDRDeviceInfo& info)
+ {
+     if (info.driver == "rtlsdr") {
+-        // Direct sampling mode 2 (Q branch) for HF/SW reception with RTL-SDR V4
++        // The RTL-SDR Blog V4 and V4L receive HF through their built-in upconverter,
++        // which librtlsdr switches in below 28.8 MHz. Direct sampling bypasses it.
+         try {
+-            dev->writeSetting("direct_samp", "2");
+-            std::cout << "[SDR] RTL-SDR: direct sampling mode 2 enabled.\n";
++            dev->writeSetting("direct_samp", "0");
++            std::cout << "[SDR] RTL-SDR: direct sampling off, HF through the upconverter.\n";
+         } catch (...) {
+             std::cerr << "[SDR] RTL-SDR: could not set direct_samp (driver may not support it).\n";
+         }
