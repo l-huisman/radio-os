@@ -9,7 +9,7 @@ can be controlled from a Windows PC over Remote Desktop.
 
 - Raspberry Pi 4 (8 GB)
 - HiFiBerry DAC+ ADC (HW 1.2), audio out through its RCA outputs
-- RTL-SDR Blog V3 dongle
+- RTL-SDR Blog V4L dongle
 - HDMI monitor, keyboard, mouse, ethernet
 
 ## Install from a ready-made image (recommended)
@@ -60,6 +60,7 @@ also works without a monitor. The client scales it, the Pi does not resize.
 | Area | Setup |
 |---|---|
 | Audio | HiFiBerry overlay in `/boot/firmware/config.txt`, onboard and HDMI audio off, HiFiBerry preferred in WirePlumber |
+| SDR driver | librtlsdr 2.0.3 from osmocom under `/usr/local`, which knows the RTL-SDR Blog V4L (Ubuntu ships 2.0.2). The DVB-T kernel driver is blacklisted |
 | Tuner | Built from the commit in `tuner.commit` with the patches in `patches/`, under `~/.local/share/radio` |
 | Start | `radio-os-tuner` user service: starts at login, restarts after a crash, stays closed when the window is closed. The Radio icon in the dock reopens it |
 | First launch | 828 kHz, 9 kHz notch, stereo auto, 10 kHz bandwidth. Written only when the tuner has no settings yet |

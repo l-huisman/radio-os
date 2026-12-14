@@ -22,6 +22,11 @@ if ! grep -qsx 2838 /sys/bus/usb/devices/*/idProduct; then
     warn "the RTL-SDR dongle was not found"
 fi
 
+librtlsdr=$(ldconfig -p | awk '/librtlsdr\.so\.0 / { print $NF; exit }')
+if ! grep -qs 'Blog V4L' "$librtlsdr"; then
+    warn "librtlsdr ($librtlsdr) does not support the RTL-SDR Blog V4L, run setup/rtlsdr-driver.sh as root"
+fi
+
 keyring=$(gdbus call --session --dest org.freedesktop.secrets \
     --object-path /org/freedesktop/secrets/collection/login \
     --method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked 2>&1)

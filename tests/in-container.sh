@@ -11,6 +11,22 @@ if [[ "${1:-}" == "--quick" ]]; then
     exit 0
 fi
 
+echo "== build librtlsdr with RTL-SDR Blog V4L support"
+setup/rtlsdr-driver.sh > /tmp/rtlsdr-driver.log 2>&1 || {
+    cat /tmp/rtlsdr-driver.log >&2
+    exit 1
+}
+soapy_module=$(find /usr/lib -path '*SoapySDR/modules*/librtlsdrSupport.so')
+librtlsdr=$(ldd "$soapy_module" | awk '/librtlsdr\.so\.0/ { print $3 }')
+if [[ "$librtlsdr" != /usr/local/lib/* ]]; then
+    echo "the SoapySDR RTL-SDR module loads $librtlsdr instead of the built librtlsdr" >&2
+    exit 1
+fi
+if ! grep -q 'Blog V4L' "$librtlsdr"; then
+    echo "$librtlsdr does not recognise the RTL-SDR Blog V4L" >&2
+    exit 1
+fi
+
 echo "== build the pinned tuner commit with the real patches"
 export RADIO_HOME=/tmp/radio
 export RADIO_RESTART=true
